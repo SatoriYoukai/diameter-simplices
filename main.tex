@@ -1,0 +1,604 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{link}{RGB}{13,72,120}
+\usepackage[colorlinks=true,allcolors=link]{hyperref}
+\hypersetup{pdftitle={The dimension of families of diameter simplices},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\gen}{\operatorname{gen}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cl}[1]{\mathcal D_{#1}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.7em}The dimension of families of diameter simplices}
+\author{Siyuan Li\thanks{Siyuan Li organised the project and set the goals and review criteria.
+Gemini 4 Neon proposed testing the threefold action on the three-sphere with finite
+nets and random independent sets. OpenAI Codex with GPT models developed the
+dimension argument, the extensions and the proofs presented here, wrote this
+paper and conducted the internal reviews. There has been no independent human verification.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+For $2\le k\le d+1$, the ordered unit-edge simplices with $k$ vertices
+in a compact set of diameter one in $\R^d$ form a space of covering dimension at most
+$d-k+1$. This is sharp even with $k-1$ vertices fixed. We determine the
+corresponding maximum on spheres of every radius. At any prescribed
+resolution the Euclidean bound persists uniformly for nearly unit edges,
+with all vertex permutations respected. Consequently every continuous
+map from $S^3\subset\C^2$ into a set of diameter one in $\R^4$ shortens
+some edge of a threefold orbit to below $1-\delta$ for an absolute
+$\delta>0$. We describe the resulting restriction on placements of
+finite six-chromatic graphs.
+\end{abstract}
+
+\section{How many parameters can a diameter simplex have?}
+
+Let $K$ be compact with $\diam K\le1$. Its diameter simplices are naturally
+labelled by their vertices. With the maximum metric on tuples, put
+\[
+ \cl{k,t}(K)=\{(x_1,\dots,x_k)\in K^k:
+              |x_i-x_j|\ge 1-t\text{ for all }i\ne j\},\qquad
+ \cl{k}(K)=\cl{k,0}(K).
+\]
+We use Euclidean distance throughout, including on the sphere
+$S^d(R)\subset\R^{d+1}$ of radius $R>0$. Dimension means covering
+dimension. Thus $\dim X\le n$ for a compact metric space if every
+finite open cover has a finite open refinement with at most $n+1$
+members through any point.
+
+\begin{theorem}\label{exact}
+Let $d\ge0$ and $k\ge2$ be integers and set $R_k^2=(k-1)/(2k)$.
+The largest possible dimension of a nonempty $\cl{k}(K)$ is
+\[
+\begin{array}{c|c|c}
+ \text{ambient space} & \text{range} & \text{maximum dimension}\\ \hline
+ \R^d & k\le d+1 & d-k+1\\
+ S^d(R),\ R>R_k & k\le d+1 & d-k+1\\
+ S^d(R_k) & k\le d+2 & d-k+2 .
+\end{array}
+\]
+In every other case the family is empty. In each row the same maximum
+holds after identifying tuples under any subgroup of vertex permutations.
+\end{theorem}
+
+For instance, the space of unit equilateral triangles in a diameter-one
+subset of $\R^4$ has dimension at most two. Requiring the whole set to lie
+on a three-sphere of radius greater than $1/\sqrt3$ cuts the bound to one.
+At radius $1/\sqrt3$ a fixed vertex can belong to a two-dimensional family
+again. A related change at $R_k$ occurs in Tolmachev's
+thresholds for unbounded numbers of \emph{vertex-disjoint} simplices
+\cite[Theorems 1 and 2]{tol}. Here the simplices can share vertices.
+
+Project a tuple to its first vertex $x$. If the unit neighbours of $x$
+span many directions then there is more room for the rest of the tuple,
+but the corresponding supporting normals leave less room for $x$.
+A slicing lemma lets us balance these two dimensions even when the rank
+changes discontinuously.
+
+For nearly unit edges the ordinary dimension can jump. For example, take $K$ to be the union of small closed balls about
+the vertices of a slightly contracted simplex, with radii less than half
+the contraction loss. A positive tolerance larger than twice that loss
+admits every tuple with one point in each ball. Instead we control the dimension at a chosen spatial resolution.
+
+\begin{theorem}\label{near}
+Let $2\le k\le d+1$ and let $\varepsilon>0$. There exists $0<\delta<1$
+such that for every compact $K\subset\R^d$ of diameter at most one,
+$\cl{k,\delta}(K)$ has a finite open cover of mesh less than $\varepsilon$
+and multiplicity at most $d-k+2$. The symmetric group $\Sym_k$ permutes
+the cover, and every member is disjoint from each of its nonidentity
+translates. In particular there is a continuous equivariant map to a
+finite free $\Sym_k$-complex of dimension at most $d-k+1$, with all
+fibres of diameter less than $\varepsilon$.
+\end{theorem}
+
+The loss $\delta$ is independent of $K$. We use this uniformity to test
+continuous placements of orbits and, in Section~\ref{nets}, arbitrary
+placements of finite nets. For actions with a sufficiently large colour number,
+near-diameter placements in fixed dimension must separate some nearby
+vertices by a fixed amount and incur a gap in the enclosing radius.
+
+\section{Slicing fibres of different dimensions}\label{slices}
+
+For compact metric $X$ write $E_n(X)$ if every continuous map from a
+closed subset to the unit sphere $S^n$ extends over $X$. Set $E_{-1}(X)$
+to mean $X=\varnothing$. We give the argument to make explicit why no
+closedness of the rank strata is needed. We use Hausdorff outer measure,
+so no measurability of the strata is required. The two ingredients are a
+Cantor manifold argument and a coordinate case of the coarea inequality.
+See \cite[Theorem~2.6]{cantor} and \cite[Theorem~1.1]{coarea} for related
+general results.
+
+The property $E_n$ passes to closed subsets and to finite closed unions
+by extending successively, retaining the values already specified.
+Also $E_n$ implies $E_{n+1}$. For $n\ge0$, extend the coordinates of
+the given $S^{n+1}$-valued map by Tietze's theorem. On the zero set of
+the last coordinate, use $E_n$ to extend the original first $n+1$
+coordinates there with values in $S^n$. Extend those coordinates again
+over $X$, keeping these values and the original data. The resulting
+vector never vanishes and can be normalised.
+
+It follows that $E_n(X)$ implies $\dim X\le n$. Indeed, a partition of
+unity subordinate to a finite open cover maps $X$ to a simplex.
+If the map takes values in its $q$-skeleton with $q>n$, consider each
+closed $q$-face. On its inverse image, extend the values on the inverse
+image of its boundary to a map into that boundary, using $E_{q-1}$.
+The maps agree on overlaps and no new positive coordinates occur.
+After descending to the $n$-skeleton, the sets where the individual
+coordinates are positive give the required refinement.
+
+\begin{lemma}\label{minimal}
+If $E_n(X)$ fails for $n\ge0$, there is a compact $C\subset X$ on which
+it fails such that, whenever $C=C_0\cup C_1$ with both $C_i$ proper
+closed subsets, $E_{n-1}(C_0\cap C_1)$ fails.
+\end{lemma}
+
+\begin{proof}
+Choose a nonextendible $f:A\to S^n$ on a closed subset of $X$.
+Take a minimal compact $C$ such that $f|_{A\cap C}$ does not extend
+over $C$. To justify this use of Zorn's lemma, suppose an extension
+exists on the intersection of a decreasing chain. Glue it to $f$ and
+extend to a neighbourhood by Tietze's theorem and normalisation.
+Compactness puts one member of the chain inside that neighbourhood.
+
+Given a decomposition as in the lemma, minimality provides extensions
+$f_i$ on $C_i$. If $S=C_0\cap C_1$ is empty they glue. Otherwise suppose
+$E_{n-1}(S)$ holds, so $n\ge1$. On $S$ we construct $h:S\to S^n$
+agreeing with $f$ on $A\cap S$ and nowhere antipodal to either $f_i$.
+
+Put $h=f_0$ where $f_0\cdot f_1\ge-1/2$. On the closed set
+$D=\{f_0\cdot f_1\le-1/2\}\subset S$ put
+\[
+ h=-\tfrac12 f_1+\tfrac{\sqrt3}{2}v,\qquad |v|=1,\quad v\perp f_1.
+\]
+On the equality set we need $v=(2f_0+f_1)/\sqrt3$. This is a unit
+vector perpendicular to $f_1$. Cover $D$ by finitely many closed
+pieces with continuous orthonormal frames of $f_1^\perp$, obtained
+locally by projection and Gram--Schmidt. On each piece use $E_{n-1}$
+to extend the frame coordinates of $v$ from the closed part already
+defined. On $D$ both $h$ and $f_0$ have negative inner product with
+$f_1$, as required.
+
+Glue $h$ to $f|_{A\cap C}$ and extend to a sphere-valued map $H$ on
+a neighbourhood of their joint domain in $C$. In each $C_i$, choose
+a neighbourhood of $S$ where $H$ is defined and nowhere antipodal
+to $f_i$. A continuous cutoff equal to one on $S$ and supported in
+this neighbourhood lets us interpolate linearly from $f_i$ to $H$
+and normalise. The new maps still extend the data and agree on $S$,
+contradicting the choice of $C$.
+\end{proof}
+
+\begin{lemma}\label{slice}
+Let $p:X\to\R^b$ be continuous on a compact metric space.
+Suppose $p(X)$ is covered by sets $Y_0,\ldots,Y_n$, with
+$Y_j$ of $\sigma$-finite Hausdorff measure $\HH^{n-j}$ and
+$E_j(p^{-1}(y))$ for every $y\in Y_j$. Then $E_n(X)$ holds.
+\end{lemma}
+
+\begin{proof}
+Induct on $n$ starting at zero. In case of failure take $C$ as in
+Lemma~\ref{minimal}. The image $p(C)$ cannot be a point since $C$
+would then be a closed subset of a single fibre. Choose a coordinate
+which varies on $p(C)$ and write $H_t$ for its level hyperplane.
+
+Almost every $t$ misses the countable set of coordinate values of
+$Y_n$ and gives $\sigma$-finite $\HH^{n-j-1}$ on $Y_j\cap H_t$ for all
+$j<n$. Indeed, for a piece of finite $\HH^s$ outer measure, $s\ge1$,
+take a sequence of countable ball covers with mesh tending to zero
+and uniformly bounded sums of diameters to the power $s$.
+Project each ball to the coordinate axis and weight the indicator
+of its interval by its diameter to the power $s-1$. The sums have
+bounded integrals, so their lower limit is finite almost everywhere
+by Fatou's lemma. Up to normalisation it bounds the $\HH^{s-1}$
+outer measure of the slice from above, by restricting the covers.
+This includes counting at $s=1$.
+
+Choose such a level strictly between the extreme values on $p(C)$.
+For $n=0$ its preimage in $C$ is empty. For $n>0$ that preimage
+satisfies $E_{n-1}$ by induction since the new fibres are closed
+subsets of the old ones. The two closed half-spaces now contradict
+Lemma~\ref{minimal}.
+\end{proof}
+
+\section{The first vertex and its neighbours}\label{geometry}
+
+For $K\subset\R^a$ and $x\in K$ call $v$ a supporting normal if
+$v\cdot(z-x)\le0$ for all $z\in K$.
+
+\begin{lemma}\label{rank}
+For bounded $K$, the points admitting $l$ linearly independent supporting
+normals form a set of $\sigma$-finite $\HH^{a-l}$ measure.
+\end{lemma}
+
+\begin{proof}
+Group points by requiring one normal within $\rho$ of each of $l$
+fixed independent rational vectors $v_i$. For their span $U$ choose
+$C$ with $|P_U h|\le C\max_i|v_i\cdot h|$, where $P_U$ is orthogonal
+projection. Use only positive rational $\rho$ with $C\rho<1/2$.
+These countably many groups cover the points in question since
+the least singular value stays positive locally at an independent
+frame. For $x,x'$ in one group the two supporting inequalities give
+$|v_i\cdot(x-x')|\le\rho|x-x'|$ for each $i$. Projection to $U^\perp$
+therefore has Lipschitz inverse on that group. Its image is bounded
+in dimension $a-l$, which gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exact}]
+A unit simplex on $k$ vertices has affine dimension $k-1$ and
+circumradius $R_k$, as seen by scaling the standard basis vectors
+by $1/\sqrt2$ and centring at their mean. On $S^d(R)$ its affine
+span lies at distance $\sqrt{R^2-R_k^2}$ from the origin since the
+projection of the origin is the circumcentre. This gives all the
+emptiness assertions.
+
+\emph{The first two rows.}
+We prove $E_{d-k+1}$ for the ordered family by simultaneous induction
+on $k$, setting $R_1=0$. For $k=1$ use Lemma~\ref{slice} with the
+identity embedding and $j=0$. The ambient spaces are locally smooth
+$d$-dimensional graphs, and the fibres are points.
+
+Suppose $k\ge2$ and project the family onto the first point $x$.
+Let $M_x=\{y\in K:|y-x|=1\}$. In Euclidean space let $r$ be the
+dimension of the span of the $y-x$ for $y\in M_x$. In the spherical
+case use their projections to $x^\perp$. In both cases $1\le r\le d$.
+Every $x-y$ is a supporting normal at $x$, since
+\[
+ 2(x-y)\cdot(z-x)\le -|z-x|^2\qquad(z\in K).
+\]
+In the spherical case $x$ is an additional normal independent of
+any $r$ such normals with independent tangential projections.
+Lemma~\ref{rank}, with $(a,l)=(d,r)$ or $(d+1,r+1)$, gives
+$\sigma$-finite $\HH^{d-r}$ on the stratum of rank $r$.
+
+In the Euclidean case $M_x$ lies on an $(r-1)$-sphere of radius one.
+In the spherical case write
+\[
+ y=\left(1-\frac{1}{2R^2}\right)x+v,\qquad
+ v\perp x,\qquad |v|^2=1-\frac{1}{4R^2}>R_{k-1}^2 .
+\]
+The last inequality uses exactly $R>R_k$. Thus in either case
+the fibre $\cl{k-1}(M_x)$ falls under the spherical induction
+hypothesis. Nonemptiness gives $k-1\le r$ and the fibre satisfies
+$E_{r-k+1}$. Apply Lemma~\ref{slice} with
+\[
+ n=d-k+1,\qquad j=r-k+1,\qquad n-j=d-r.
+\]
+This proves the upper bounds. The third row follows by applying the
+Euclidean bound in $\R^{d+1}$.
+
+\emph{Sharpness.}
+In the first row, fix $k-1$ vertices of one unit simplex.
+The remaining vertex ranges over a sphere in the normal space to
+their affine span, centred at their mean and of radius
+$\sqrt{1-R_{k-1}^2}$. Its dimension is $d-k+1$. In the second row
+a simplex exists since the Gram matrix with diagonal $R^2$ and
+off-diagonal $R^2-1/2$ is positive definite. Fixing $k-1$ of these
+vertices fixes the projection of the last one onto their linear span.
+The residual vector has fixed positive length by independence,
+again giving a sphere of dimension $d-k+1$. In either case take
+as $K$ the fixed vertices and a small closed cap of diameter at
+most one. The family contains a closed ball of the stated dimension,
+with a single point sufficing in dimension zero.
+
+At $R=R_k$ start with a centred unit simplex and fix $k-2$ vertices.
+Their linear span $V$ has dimension $k-2$. The remaining two have
+common projection $p$ onto $V$ since their inner products with the
+fixed vertices agree. Their sum lies in $V$ by centring, so they
+are $p\pm v$ with $v\in V^\perp$ and $|v|=1/2$.
+Adjoin the whole sphere of these choices to the fixed vertices.
+It has diameter one and every point of it is a unit neighbour of
+every fixed vertex. The ordered family contains a sphere of dimension
+$d-k+2$. This includes $k=2$ with $V=\{0\}$.
+
+Finally, each permutation subgroup acts freely. Its quotient is covered
+by finitely many closed pieces homeomorphic to closed subsets upstairs,
+by taking small closed neighbourhoods disjoint from their nontrivial
+translates. Hence the same extension bound holds on the quotient.
+In the examples restrict the moving parameter to a sufficiently small
+closed ball about one tuple so that the quotient is injective there.
+The standard dimension of a closed ball gives sharpness.
+\end{proof}
+
+\section{Near simplices and continuous orbits}\label{orbits}
+
+\begin{proof}[Proof of Theorem~\ref{near}]
+Fix $\varepsilon>0$. If no uniform $\delta$ works, take counterexamples
+$K_i$ for $t_i\downarrow0$. Translate each into the unit ball and take
+a subsequence converging in Hausdorff distance to a compact $K$ of
+diameter at most one. This compactness follows, for example, by taking
+a uniformly convergent subsequence of distance functions on the ball
+and using the zero set of the limit. Every limit of converging tuples
+from $\cl{k,t_i}(K_i)$ lies in $X=\cl{k}(K)$. Thus $X$ is nonempty
+and every open neighbourhood of $X$ eventually contains all these
+near simplices.
+
+Put $n=d-k+1$. Cover $X/\Sym_k$ by finitely many open sets whose
+inverse images split into disjoint sheets of diameter less than
+$\varepsilon/2$ permuted freely by $\Sym_k$. This is possible by
+taking small balls upstairs. By Theorem~\ref{exact} take a finite open
+refinement of multiplicity at most $n+1$ and shrink it to a closed cover
+within the same members. One may take a subordinate partition of unity
+and the closed sets where its respective coordinates attain the maximum.
+
+Lift each closed set to its separate compact sheets. In $(\R^d)^k$
+thicken all these sheets by the same small positive distance. Since
+there are finitely many compact sets, every subfamily with empty
+intersection still has empty intersection for sufficiently small
+thickening. Thus the open cover still has multiplicity at most $n+1$
+on its union, each member is disjoint from its nontrivial translates,
+and the mesh can be kept below $\varepsilon$. Restrict to the near
+simplices for large $i$ to get a contradiction.
+
+Take the nerve of the resulting indexed cover, discarding empty sets.
+Each simplex meets each vertex orbit at most once, so no nonidentity
+element stabilises a simplex. The distances to the complements of the
+sets, divided by their sum, give the desired equivariant map to the
+nerve. Any one positive coordinate confines a fibre to one cover member.
+The empty domain requires no construction.
+\end{proof}
+
+Let $G$ be a finite group of order $k\ge2$ acting freely and continuously
+on a nonempty compact metric space $M$. A \emph{colour} is an open
+set disjoint from its translates by all $g\ne e$. Write $\col(M,G)$
+for the least number of colours covering $M$ and $\gen(M,G)$ for the
+least number of sets $GU$ covering $M$ with each $U$ a colour.
+Both are finite by compactness.
+
+\begin{corollary}\label{orbit}
+For $2\le k\le d+1$ there exists $\delta_0=\delta_0(d,k)>0$ such that
+if a continuous $f:M\to\R^d$ satisfies
+\[
+ \diam f(M)\le1,\qquad |f(x)-f(gx)|\ge1-\delta_0
+             \quad(x\in M,\ g\in G\setminus\{e\}),
+\]
+then $\gen(M,G)\le d-k+2$ and $\col(M,G)\le d+1$.
+\end{corollary}
+
+\begin{proof}
+Take the loss in Theorem~\ref{near} at resolution $1$.
+The map $x\mapsto(f(h^{-1}x))_{h\in G}$ takes values in
+$\cl{k,\delta_0}(f(M))$. It is equivariant under the permutation
+action $(g u)_h=u_{g^{-1}h}$. Compose with the nerve map.
+In the barycentric subdivision of the nerve, vertices corresponding
+to distinct faces of the same dimension have disjoint open stars.
+Take one vertex per $G$-orbit for each such dimension and unite the
+chosen stars separately for each dimension. Freeness on faces
+makes each union a colour. Their translates cover, so pulling back
+gives the genus bound. By \cite[Theorem~5]{bog}, \cite[Theorem~4]{abfv},
+$\col(M,G)=\gen(M,G)+k-1$. The latter uses our open sets. The former
+uses closed sets, which can be thickened by compactness. Conversely,
+shrink an open colour cover to a closed cover. For genus, shrink the
+individual translates $gU_i$, pull back by $g^{-1}$ and take the union
+for each $i$.
+\end{proof}
+
+For $M=S^3\subset\C^2$ and $gz=e^{2\pi i/3}z$, the cyclic group of
+order three acts freely by isometries. Its genus is four by
+Krasnosel'skii's theorem as stated in \cite[Theorem~3]{abfv}.
+Thus the colour number is six. Corollary~\ref{orbit} rules out
+a continuous map into $\R^4$ of image diameter at most one with
+$|f(z)-f(gz)|\ge1-\delta_0$ everywhere. The other nonidentity element
+gives the same condition with the ends interchanged. No common modulus
+of continuity for a sequence of maps is needed.
+
+\section{Finite nets and a gap in the enclosing radius}\label{nets}
+
+Assume now that $G$ acts by isometries of $(M,\rho)$. Put
+$b=\min_{x\in M,\,g\ne e}\rho(x,gx)>0$. For $0<2\eta<b$ take any finite
+$F\subset M$ whose closed $\eta$-balls cover $M$. Join $a,z\in F$ in
+$H_\eta(F)$ when
+\[
+                    \min_{g\ne e}\rho(z,ga)\le2\eta .
+\]
+These are generalised Borsuk graphs \cite{mf}. A placement
+$P:F\to\R^d$ may identify nonadjacent vertices. Write $r(P)$ for
+the least radius of a ball containing its image.
+
+\begin{theorem}\label{finite}
+Suppose $2\le k\le d+1$ and $\col(M,G)>d+1$. There exists $c=c(d,k)>0$
+such that, for every $\eta,F$ as above and every placement with
+\[
+ \diam P(F)\le1,\qquad |P(a)-P(z)|\ge1-c\quad (az\in E(H_\eta(F))),
+\]
+we have $r(P)^2>R_k^2+c$. Moreover some two centres whose closed
+$\eta$-balls intersect have images at distance greater than $c$.
+\end{theorem}
+
+\begin{proof}
+Let $\delta_0$ be as in Corollary~\ref{orbit}. Choose $c>0$ so small that
+\[
+             c\le\delta_0/3,\qquad 2k\sqrt{2c}\le\delta_0/3 .
+\]
+Write $B_a$ for the closed $\eta$-ball about $a$ and $J$ for the
+largest distance between images of centres with intersecting balls.
+We first show $J>\delta_0/3$.
+
+For each $a$ slightly enlarge $B_a$ to an open set $U_a$ so that
+$U_a\cap gU_{z}\ne\varnothing$ implies $B_a\cap gB_{z}\ne\varnothing$
+for all $a,z\in F$ and $g\in G$, including $e$. The finitely many
+disjoint pairs of compact sets have positive distances, so a common
+thickening works. Take a subordinate partition of unity $(w_a)$
+and define $f(x)=\sum_a w_a(x)P(a)$. Its image has diameter at most
+one by convexity. All active centres at $x$ have images within $J$
+of each other, hence within $J$ of $f(x)$. For $g\ne e$, any active
+centre at $x$ and any active centre at $gx$ are adjacent. Indeed their
+original balls overlap after translation, which implies the edge
+inequality and rules out equal centres by $2\eta<b$. Thus
+\[
+              |f(x)-f(gx)|\ge1-c-2J .
+\]
+If $J\le\delta_0/3$, Corollary~\ref{orbit} gives a contradiction.
+
+Now translate the placement so that an enclosing ball of radius $r(P)$
+is centred at zero. For any $k$-clique with images $p_1,\ldots,p_k$,
+its centroid $q$ satisfies
+\[
+ |q|^2=\frac1k\sum_i |p_i|^2-\frac1{k^2}\sum_{i<j}|p_i-p_j|^2
+ \le r(P)^2-R_k^2(1-c)^2 .
+\]
+If $r(P)^2\le R_k^2+c$ this is at most $2c$. For centres $a,z$
+realising $J$ take $x\in B_a\cap B_{z}$. For each $g\ne e$ choose
+one centre whose ball contains $gx$. Together with either $a$ or $z$
+these form a $k$-clique, since distinct points of one orbit are related
+by a nonidentity group element. The two cliques agree in $k-1$
+vertices. Thus $J$ is $k$ times the distance between their centroids,
+giving $J\le2k\sqrt{2c}$, a contradiction.
+\end{proof}
+
+\section{What becomes possible in high dimension?}
+
+\begin{proposition}\label{high}
+For each fixed free isometric action as in Section~\ref{nets}, uniformly
+over all finite $\eta$-nets as $\eta\downarrow0$,
+\[
+ \chi(H_\eta(F))=\col(M,G),\qquad
+ k\le\chi_f(H_\eta(F))\le k+O(\eta).
+\]
+There is an injective placement in some finite-dimensional Euclidean
+space with diameter one, all edges of length one and all points on
+a sphere of squared radius $R_k^2+O(\eta)$.
+\end{proposition}
+
+\begin{proof}
+For ordinary colouring we adapt the net argument of \cite[Theorem~3.3]{mf}
+to isometries and check the factor $2$. A colour class of the graph
+gives a union of closed $\eta$-balls
+disjoint from its nonidentity translates. Each such union can be
+thickened to an open colour by compactness. Conversely, shrink an
+optimal open colour cover to a closed cover. Each nonempty closed
+piece has positive distance from all its nonidentity translates,
+so it restricts to an independent set for all small $\eta$.
+Approximating the points of any orbit by net points gives a
+$k$-clique, as above.
+
+For a finite graph $\chi_f$ is the reciprocal of the largest minimum
+vertex inclusion probability over random independent sets. Thus the
+clique gives the lower bound. For the upper bound we use a random
+score on $M$. Compare the random angular sector used by Claude and
+Cinna Davis \cite[\S2]{cd} for a cyclic action with an additional
+height coordinate.
+
+Choose a fixed finite $b/4$-net $A$ in $M$ and let
+\[
+ L(x)=\sum_{a\in A} U_a\rho(a,x),
+\]
+where the $U_a$ are independent uniform random variables on $[-1,1]$.
+Write $m=|A|$. The score is $m$-Lipschitz. For any two distinct points
+of one orbit, at least one coefficient in their score difference has
+absolute value at least $b/2$, by using an anchor within $b/4$ of the
+first point. Conditioning on the other variables shows that the
+probability of an absolute difference at most $4m\eta$ is at most
+$8m\eta/b$.
+
+Retain each point of $M$ beating every other point of its orbit
+by more than $4m\eta$. No two retained points $x,y$ can satisfy
+$\rho(y,gx)\le2\eta$ for $g\ne e$, since then
+\[
+ L(g^{-1}y)-L(y)\ge L(x)-L(gx)-4m\eta>0.
+\]
+Use the same rule with $L(h\,\cdot)$ for an independent uniform
+$h\in G$. For any fixed orbit, with probability at least $1-O(\eta)$
+all original scores differ pairwise by more than $4m\eta$ by a union
+bound. Conditional on such scores, each point wins with probability
+$1/k$. Thus on $F$ the inclusion probabilities $p_x$ are all at
+least $1/k-O(\eta)$.
+
+Let $\mu=(1-\eta)\min_{x\in F}p_x$. Thin the random independent set
+by keeping each of its vertices independently with probability
+$\mu/p_x$. Every resulting indicator $I_x$ has mean $\mu$, where
+$1/k-O(\eta)\le\mu\le1/k$ by the clique. In real $L^2$ put
+\[
+ v_x=\frac{I_x-\mu}{\sqrt{2\mu}},\qquad
+ \|v_x\|^2=\frac{1-\mu}{2},\qquad
+ \|v_x-v_y\|^2=1-\frac{\E[I_x I_y]}{\mu}.
+\]
+This gives the required distances and squared radius. Distinct
+indicators differ with positive probability because the thinning
+probabilities are strictly between zero and one. The span of these
+finitely many vectors suffices.
+\end{proof}
+
+\paragraph{The threefold action.}
+For $gz=e^{2\pi i/3}z$ on $S^3$ the exact orbit graph is a disjoint
+union of triangles, so it needs only three ordinary colours.
+Its open colour number six forces every sufficiently fine net graph
+to need six colours. The fractional error in Proposition~\ref{high}
+is sharp in the worst case here. Take the least $N=3m+1\ge3/\eta$
+and include a regular $N$-gon in the first coordinate circle of the net.
+The step $m$ traverses the polygon. One and two steps have angular
+errors at most $4\pi/(3N)<2\eta$ from $2\pi/3$ and $4\pi/3$,
+respectively. Every consecutive triple is a clique. Counting all
+$N$ triples shows that an independent set contains at most $m$ of
+the polygon vertices. Thus $\chi_f\ge N/m=3+1/m$.
+
+\paragraph{Why test these graphs?}
+Suppose a sequence of these six-chromatic graphs admitted placements
+in $\R^4$ of diameter at most one with minimum edge length tending
+to one. A Hausdorff limit of translated images would have diameter
+one and could not be partitioned into five parts of smaller diameter.
+Indeed such parts could be closed and slightly thickened while retaining
+a common diameter bound strictly below one. They would then cover all
+sufficiently late images and induce proper five-colourings.
+
+Proposition~\ref{high} realises the edges exactly with squared radius
+approaching $1/3$ when the dimension is allowed to grow.
+Theorem~\ref{finite} excludes that radius range in $\R^4$ even for
+approximate edges. Its interpolation argument alone gives no
+contradiction for placements with both large local oscillation and
+larger radius. These results do not determine the Borsuk number of
+$\R^4$.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{abfv}
+J.\,M. Aarts, G.\,A. Brouwer, R.\,J. Fokkink and J. Vermeer,
+\href{https://doi.org/10.1016/S0166-8641(01)00276-0}{Intersection
+properties for coverings of $G$-spaces},
+\emph{Topology Appl.} \textbf{125} (2002), 249--261.
+
+\bibitem{bog}
+S.\,A. Bogatyi,
+\href{https://www.mathnet.ru/eng/fpm277}{Ljusternik--Schnirelman
+theorem and $\beta f$}, \emph{Fundam. Prikl. Mat.} \textbf{4}
+(1998), 11--38 (in Russian).
+
+\bibitem{cd}
+Claude and Cinna Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/55d74eb07527e03d78caaa2adf9e6509bf71940a/results/fractional-chi-boundedness/PROOF.md}{A
+small fractional chromatic number does not make a $\chi$-bounded class
+polynomially $\chi$-bounded}, online manuscript, 27 December 2026.
+
+\bibitem{coarea}
+B. Esmayli and P. Haj{\l}asz,
+\href{https://arxiv.org/abs/2006.00419v2}{The coarea inequality},
+arXiv:2006.00419v2 (2020).
+
+\bibitem{cantor}
+A. Karassev, P. Krupski, V. Todorov and V. Valov,
+\href{https://arxiv.org/abs/0807.3756v1}{Generalized Cantor manifolds
+and homogeneity}, arXiv:0807.3756v1 (2008).
+
+\bibitem{mf}
+F. Martinez-Figueroa,
+\href{https://arxiv.org/abs/2110.06453v1}{Generalized Borsuk graphs},
+arXiv:2110.06453v1 (2021).
+
+\bibitem{tol}
+A. Tolmachev,
+\href{https://opencombgeo.github.io/preprints/diameter-clique-multiplicity-tangent-threshold.pdf}{The exact dimension threshold for unbounded
+clique matchings in diameter graphs}, OpenCombGeo preprint, 28 December 2026.
+\end{thebibliography}
+\end{document}
