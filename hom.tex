@@ -1,0 +1,756 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{RGB}{13,72,120}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={The Hom complex of near-diameter simplices of codimension two},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\check H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gam}{\mathfrak S_k}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.8em}The Hom complex of near-diameter simplices\\of codimension two}
+\author{Siyuan Li\thanks{Siyuan Li organised the project and set its goals and review criteria.
+Google Antigravity with Gemini 4 Neon proposed the threefold orbit and finite-net
+test. OpenAI Codex with GPT models developed the proofs, wrote the paper
+and conducted the internal reviews. There has been no independent human
+verification. No priority claim is made.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+Take a finite $\eta$-net of $S^3\subset\C^2$ in chordal distance, $0<2\eta<\sqrt3$.
+Join two points if multiplying one by $e^{2\pi i/3}$ brings it within
+$2\eta$ of the other. In every placement of diameter at most one in
+$\R^4$, some edge is shorter than $1-\delta$ for a fixed $\delta>0$
+independent of the net, with no continuity or injectivity requirement.
+We transfer this loss to six-chromatic graphs
+of bounded degree and arbitrarily large girth. The general result is
+an equivariant map from $\Hom(K_{d-1},G)$ to a free two-dimensional
+complex whenever $G$ has a near-diameter placement in $\R^d$, $d\ge4$.
+\end{abstract}
+
+\section{A test using all simplices at once}
+
+Fix $d\ge4$ and $k=d-1$. A regular simplex with $k$ vertices in
+$\R^d$ has codimension two. For a finite simple graph $G$ put
+$\T(G)=\Hom(K_k,G)$. Its points are ordered $k$-tuples of probability
+vectors on the vertices. Call each vector a \emph{slot}. Every vertex
+in the support of one slot must be adjacent to every vertex in the
+support of each other slot. Thus the supports are disjoint, with
+no condition on edges within any one of them. Each choice of $k$
+nonempty sets satisfying the cross-edge condition gives a product of
+closed simplices. Their union is the Hom complex \cite{bk}. The group
+$\Gamma=\Gam$ acts freely by permuting the slots.
+
+Write $J=\Gamma*\Gamma*\Gamma$ for the join of three discrete copies
+of the group. A simplex chooses at most one vertex from each copy.
+Simultaneous left multiplication is free on this two-dimensional complex.
+All equivariant maps below are continuous.
+
+\begin{theorem}\label{main}
+There is a $\delta=\delta(d)\in(0,1)$ with the following property.
+If $p:V(G)\to\R^d$ satisfies
+\[
+ \diam p(V(G))\le1,\qquad |p(x)-p(y)|\ge1-\delta\quad(xy\in E(G)),
+\]
+then there are $\Gamma$-equivariant maps
+\[
+                 \T(G)\longrightarrow J
+                 \longrightarrow \Hom(K_k,K_{d+1}).
+\]
+The placement may identify nonadjacent vertices.
+\end{theorem}
+
+The result also holds for a compact metric vertex space, a closed
+symmetric loopless edge relation and a continuous placement. Use Borel
+probability measures with the weak topology and the same condition on
+supports. This defines a compact space. Indeed, open neighbourhoods of
+support points in two slots of a limit have positive mass, hence still
+have positive mass sufficiently far along the sequence. Their product
+must meet the edge relation, which is closed.
+
+For finite $G$, a $(d+1)$-colouring induces a map between the two Hom complexes
+by adding the masses of vertices with the same colour. We construct a
+continuous map without recovering any such colouring. In particular,
+the theorem leaves the four-dimensional Borsuk problem open.
+
+\paragraph{Why dimension two?}
+The vertices of a regular unit simplex in $\R^d$ realise $K_{d+1}$.
+The complex $\Hom(K_k,K_{d+1})$ is simply connected by
+\cite[Proposition~4.5]{bk}. Thus the second arrow exists by extending
+over one representative of each simplex orbit of $J$, first on vertices,
+then on edges, then on triangles. Conversely, no finite free simplicial
+$\Gamma$-complex of dimension at most one can serve as the first target
+even for $K_{d+1}$. Otherwise the map on orbit spaces would give a section
+of the monodromy homomorphism from the fundamental group of a graph to
+$\Gamma$. Indeed, the image lies in one invariant component, and on the
+source the covering monodromy is an isomorphism. A free group contains
+no nontrivial finite subgroup.
+
+\paragraph{The net problem.}
+Let a group $A$ of order $k$ act freely by isometries of a nonempty compact
+metric space $(M,\rho)$. Write $b=\min_{x\in M,\,a\ne e}\rho(x,ax)>0$.
+For $0<2\eta<b$, take any finite $F\subset M$ whose closed $\eta$-balls
+cover $M$. Join $x,y\in F$ in $H_\eta(F)$ when
+\[
+                 \min_{a\ne e}\rho(y,ax)\le2\eta.
+\]
+These are generalised Borsuk graphs \cite{mf}. An open colour is an
+open subset of $M$ meeting each orbit at most once.
+
+\begin{corollary}\label{net}
+If $M$ cannot be covered by $d+1$ open colours then, for every $\eta,F$
+as above, each placement of $H_\eta(F)$ in $\R^d$ of diameter at most
+one has an edge shorter than $1-\delta(d)$.
+\end{corollary}
+
+\begin{proof}
+Choose $\eta'>\eta$ so close that $2\eta'<b$ and no nonedge becomes
+an edge. This is possible by finiteness, including when some edges meet
+the defining threshold exactly. Let $w$ be a partition of unity on $M$
+subordinate to the open $\eta'$-balls. Then
+\[
+      z\longmapsto \big(w(a^{-1}z)\big)_{a\in A}
+\]
+is equivariant for the left regular permutation action on slots and
+takes values in $\T(H_\eta(F))$. Centres $x,y$ active in distinct slots $a,a'$ are
+distinct since $2\eta'<b$. By isometry $\rho(y,(a')^{-1}ax)<2\eta'$,
+so $xy$ is an edge of the original graph.
+
+If all edges had length at least $1-\delta(d)$ in the placement,
+Theorem~\ref{main} would give a composite map to $\Hom(K_k,K_{d+1})$.
+For each of the $d+1$ labels take the open set where its mass is
+positive in the identity slot. These sets cover $M$, and equivariance
+and disjoint supports make each an open colour.
+\end{proof}
+
+For $d=4$ take $M=S^3\subset\C^2$ with chordal distance and
+$gz=e^{2\pi i/3}z$ generating $A=C_3$. Then $b=\sqrt3$, and the open
+colour number is six \cite[Theorems~3 and~4]{abfv}. For every finite
+$\eta$-net with $0<\eta<\sqrt3/2$, every placement of diameter at most
+one in $\R^4$ thus loses a fixed amount of edge length.
+
+The companion paper \cite[Theorem~7]{simp} proves that near-diameter
+placements for a wider class of nets would force a jump between nearby
+vertices and a gap in the enclosing radius. For $k=d-1$ the obstruction
+holds regardless of the jumps or the enclosing radius. The obstacle
+to interpolating positions is visible on the regular four-simplex.
+Use two disjoint pairs as the first two slots and the last vertex as
+the third. All cross-distances are one, yet the first two midpoints
+are only $1/\sqrt2$ apart.
+
+\section{Keeping the lost variance}
+
+For a compact $K\subset\R^d$ of diameter at most one put
+\[
+ P_K=\conv\{(x,|x|^2):x\in K\}\subset\R^{d+1}.
+\]
+This compact convex set records the mean and second moment of a
+probability measure on $K$. Each $s=(b,t)\in P_K$ has a finite
+realisation. For $s'=(b',t')$ write
+\[
+ V(s)=t-|b|^2,\qquad
+ L(s,s')=t+t'-2b\cdot b'=|b-b'|^2+V(s)+V(s').
+\]
+Here $V$ is the variance and $L$ the expected squared distance of two
+independent samples. In particular $L\le1$, with equality precisely
+when all cross-distances between the supports equal one. Also
+$L(s,s)=2V(s)<1$ by taking a finite realisation and sampling the
+same atom twice with positive probability. A slot with $V=0$ is
+identified with its unique point of $K$.
+
+Our key space is the compact set of \emph{labelled} tuples
+\[
+ Z=Z(K)=\{(s_1,\ldots,s_k)\in P_K^k:L(s_i,s_j)=1\text{ for }i\ne j\}.
+\]
+The action is free. Let $Z_j$ be the closed subset with at most $j$
+slots of positive variance. We will prove
+\begin{equation}\label{key}
+              \dim Z\le3,\qquad \HH^3(Z;\Z)=0.
+\end{equation}
+Dimension means covering dimension. Both assertions matter.
+The moment space can contain a three-ball. Fix $d-2$ vertices of a
+regular unit simplex and choose four affinely independent points in a
+small cap of the two-sphere of points at distance one from all of them.
+Their convex hull parametrises a tetrahedron of choices for the last
+mean. Section~\ref{transfer} explains how the second assertion in
+\eqref{key} removes the extra dimension equivariantly.
+
+\paragraph{Fixing vertices.}
+Given $m\ge1$ points of $K$ at mutual distance one, translate their centroid
+to zero. Their squared norms are $(m-1)/(2m)$. Subtracting the unit
+distance equations shows that all common unit neighbours lie in the
+orthogonal complement of their span, on a sphere with
+\begin{equation}\label{radius}
+       \text{ambient dimension }d-m+1,\qquad
+       R^2=\frac12+\frac1{2m}.
+\end{equation}
+In these coordinates any two common unit neighbours in $K$ have inner product at least
+$\alpha=R^2-1/2$, with equality for unit pairs.
+
+\begin{lemma}\label{single}
+$Z=Z_2$.
+\end{lemma}
+\begin{proof}
+Choose two points of each support, distinct if possible. Let their
+midpoints be $m_i$ and their half-lengths $r_i\le1/2$. Subtracting
+cross-distance equations shows that the pair differences are mutually
+perpendicular and perpendicular to all midpoint differences. Moreover
+\[
+ |m_i-m_j|^2=1-r_i^2-r_j^2\quad(i\ne j),\qquad
+ \left|\sum_i c_i m_i\right|^2
+  =\sum_i(1/2-r_i^2)c_i^2\quad\text{if }\sum_i c_i=0.
+\]
+The second identity follows by summing the first against $-c_i c_j/2$.
+Thus the midpoints are affinely independent. Their differences span
+$k-1=d-2$ dimensions, leaving room for at most two nonzero pair differences.
+\end{proof}
+
+\paragraph{Full rank is exceptional.}
+If $x,y\in K$ are at distance one, then for every $z\in K$,
+\begin{equation}\label{support}
+                  2(x-y)\cdot(x-z)\ge |x-z|^2 .
+\end{equation}
+Thus $x-y$ strictly exposes $x$. Points $x$ whose unit neighbour
+directions span $\R^d$ form a countable set. Each has an open cone of
+exposing directions, obtained by positive combinations of a basis of
+these vectors, and the cones for distinct points are disjoint.
+
+\section{How to assemble the fibres}\label{tools}
+
+We give the topological details since the compact sets of contacts can
+be far from polyhedra. For a compact metric space $X$ let $E_n(X)$
+mean that every continuous map to $S^n$ from a closed subset extends
+over $X$. We use the following facts proved in \cite[\S2, Lemma~3]{simp}.
+The property passes to closed subsets, implies $E_{n+1}$ and gives
+$\dim X\le n$. If $E_n(X)$ fails, some compact $C\subset X$ still fails
+$E_n$ and cannot be written as a union of two proper closed subsets
+whose intersection has $E_{n-1}$. Here $E_{-1}$ means emptiness.
+
+We also use countable closed sums. Indeed $E_n$ is equivalent to uniform
+approximation of maps to $\R^{n+1}$ by maps missing zero. In one direction,
+on the closed set where the norm is at most $\epsilon$, extend the direction
+prescribed at norm $\epsilon$ and multiply by $\epsilon$. The error is
+at most $2\epsilon$. Conversely, extend a given sphere map coordinatewise,
+approximate within $1/4$ by a map missing zero, and interpolate back to
+the extension near the given set using a continuous cutoff supported
+where the original extension has norm above $1/2$. Normalise. For each
+closed piece with $E_n$, missing zero on it is an open dense condition
+by Tietze extension of the small correction. Apply Baire's theorem.
+Compact subsets of $\R^n$ have $E_n$ by piecewise affine approximation
+on a surrounding cube followed by a small translation. Finite closed
+coordinate patches give the same result for subsets closed in $S^n$.
+
+\paragraph{Cohomology conventions.}
+Use integral \v Cech cohomology of compact pairs, computed as the direct
+limit of ordinary cohomology of open neighbourhood pairs in Euclidean
+space \cite[\S35]{miller}. This is intrinsic here. A map of compact pairs
+extends into the target ambient space by Tietze's theorem. For each
+target neighbourhood pair it maps a sufficiently small neighbourhood
+pair into that pair. Two choices are homotopic there after shrinking
+by straight interpolation. For subsets of spheres one may also use
+spherical neighbourhoods by radial retraction.
+
+We use the long exact sequence, closed excision and Mayer--Vietoris
+for closed decompositions of compact pairs. One can see the relative
+Mayer--Vietoris sequence by replacing each compact set in the two
+pairs by the union of closed dyadic cubes meeting it at a common
+scale. Unions and intersections give decreasing polyhedral neighbourhood
+pairs converging to the respective unions and intersections, cofinal
+with open neighbourhoods. Take the exact direct limit of the simplicial
+sequences. Likewise the cohomology of a decreasing intersection of
+compact pairs is the direct limit under restriction.
+
+If $\dim X\le2$ then $\HH^3(X)=0$. For clarity, fix any open
+neighbourhood of $X$. Choose a sufficiently fine finite open cover
+of $X$ of multiplicity at most three. Shrink to a closed cover and
+slightly thicken in the ambient space. No empty intersection of the
+closed family becomes nonempty, by finiteness and compactness. A
+partition of unity on the union maps it to the two-dimensional or lower
+nerve. Send the vertices to points of the corresponding closed sets
+and extend affinely. With sufficiently small mesh and thickening,
+the composite is homotopic to inclusion in the given neighbourhood
+by straight segments. Thus every degree-three class dies upon shrinking.
+
+\paragraph{Gluing criterion.}
+Let $(D,B)$ be a compact pair in Euclidean space and $p:D\to Y$ continuous onto a compact
+metric space. Subscripts denote restriction over a subset of $Y$. If
+$\HH^q(D_y,B_y)=0$ for every $y$, a given class on $(D,B)$ vanishes
+over some closed neighbourhood of each $y$ by continuity. Choose a
+finite cover by small open $U_i$ whose closures lie in these
+neighbourhoods. Put
+\[
+                C_i=\overline U_i\setminus\bigcup_{j<i}U_j .
+\]
+These compact sets cover $Y$. Each overlap with the union of earlier
+ones lies in the union of earlier boundaries. If over each such overlap
+the relative group in degree $q-1$ vanishes, Mayer--Vietoris applied
+successively gives zero for the original class.
+
+\begin{lemma}\label{cut}
+Suppose $Y\subset\R^N$ is compact. Boundaries of arbitrarily small
+relative open neighbourhoods may be chosen to miss a prescribed
+countable set and to meet each of countably many Lipschitz images of
+compact subsets of the real line in only finitely many points.
+\end{lemma}
+
+\begin{proof}
+Use coordinate boxes. For any coordinate of any such image, almost
+every scalar value has finite inverse image on the parameter set.
+To see this, subdivide a bounded parameter interval into $2^j$ equal
+closed intervals. On each that meets the parameter set take the closed
+interval between the minimum and maximum of that coordinate. The
+integral of the multiplicity of these range intervals is bounded by the
+Lipschitz constant times the original interval length. Fatou's lemma
+makes the lower limit of the multiplicities finite almost everywhere.
+It bounds the number of preimages, since any finite number of distinct
+preimages are separated by all sufficiently fine subdivisions.
+Choose each box endpoint outside the resulting null sets and the
+forbidden countable set of coordinate values.
+\end{proof}
+
+\section{One slot of positive variance}\label{one}
+
+The lowest layer $Z_0$ consists of the ordered unit $k$-cliques.
+By \cite[Theorem~1 and its proof]{simp} it has $E_{d-k+1}=E_2$,
+hence $\HH^3(Z_0)=0$. Hold all slots except the first at variance zero.
+This gives a closed $D\subset Z_1$ and $B=D\cap Z_0$. We prove
+\[
+                         E_3(D),\qquad \HH^3(D,B)=0.
+\]
+Project to the ordered tuple of $m=d-2$ fixed slots, denoted by
+$y=(b_1,\ldots,b_m)$, and take the image as base.
+
+Let $L_y$ consist of their common unit neighbours in $K$. The fibre
+pair is homeomorphic to $(\conv L_y,L_y)$ because a mean $u$ determines
+the second moment $1+2b_1\cdot u-|b_1|^2$. By \eqref{radius}, $L_y$
+lies on a two-sphere of radius $R>1/\sqrt2$. It misses a point, since
+its diameter is at most one. Thus $\HH^2(L_y)=0$ by relative duality
+on that sphere \cite[Theorem~37.1]{miller}. Indeed, for any proper
+compact subset $L\subset S^j$ with $j\ge1$,
+$\HH^j(L)\simeq H_0(S^j,S^j\setminus L)=0$.
+Consequently $\HH^3(D_y,B_y)=0$.
+
+Let $o$ be the centroid of the fixed slots and $W=\operatorname{span}(L_y-o)$.
+If $\dim W\le2$, $L_y$ lies on a circle of the same radius and again
+misses a point. Hence $\HH^1(L_y)=0$, so
+$\HH^2(D_y,B_y)=0$, and $D_y$ has $E_2$. If $\dim W=3$, the unit
+neighbour directions at every $b_i$ span $\R^d$, using the other
+fixed slots and $L_y$. Such base points form a countable set by
+\eqref{support}. Every fibre has $E_3$.
+
+\paragraph{The base of the nontrivial fibres.}
+The points $y$ with at least two common neighbours can be covered by
+countably many compact pieces bi-Lipschitz to subsets of the line. Choose two such neighbours $a,a'$ and work locally
+in the space of configurations $(y,a,a')$. The vectors $a-o,a'-o$
+are independent, since they have equal length and cannot be antipodal.
+At every $b_i$ the other fixed slots together with $a,a'$ give
+neighbour directions spanning the same hyperplane
+\[
+   E=\operatorname{span}\{b_1-o,\ldots,b_m-o,a-o,a'-o\}.
+\]
+Fix a unit normal $n$ to $E$. In a sufficiently small compact
+neighbourhood in this configuration space, every nonzero secant
+of the $i$th coordinate lies within angle $\pi/8$ of the line
+$\R n$, simultaneously for all $i$. Indeed, for two configurations
+converging to the given one, normalise the difference in the $i$th
+coordinate and pass to a limit. At the two ends, \eqref{support}
+gives opposite weak inequalities for its inner product with every
+limiting neighbour direction just listed. Hence the limit lies in
+$E^\perp$.
+
+For two tuples $(x_i),(y_i)$ in this neighbourhood the cross-distance
+bounds and the within-tuple equalities give
+\[
+  2(x_i-y_i)\cdot(x_j-y_j)
+     =|x_i-y_j|^2+|y_i-x_j|^2-2\le0 \quad(i\ne j).
+\]
+At most two coordinates can differ, since three nonzero differences
+would include two pointing into the same narrow cone. Relative to
+the original tuple, fix all but two coordinates at their original
+values. The finitely many choices give a closed cover of the local
+base. On each piece
+let $s,t$ be the $n$-coordinates of the two remaining points.
+The changes of $s,t$ cannot have the same strict sign. Hence
+\[
+           |\Delta(s-t)|=|\Delta s|+|\Delta t|.
+\]
+The secant bound now gives a Lipschitz inverse to the scalar map
+$s-t$ on that piece. Take a countable subcover by the relative interiors
+of the compact neighbourhoods in configuration space, retain the
+closed pieces and project to the base.
+
+\paragraph{Putting the pieces together.}
+The inverse image of each line piece has $E_3$. Otherwise take
+a compact $C$ as in Section~\ref{tools} on which $E_3$ fails. Its
+projection cannot be a single point by the fibre bound. Cut the scalar
+parameter between two of its values, missing the countably many
+exceptional parameters with $\dim W=3$. The two closed halves of
+$C$ then meet in a closed subset of a single fibre with $E_2$, or
+in the empty set. This is impossible. These compact inverse images
+together with $Z_0$ cover $D$. The countable closed sum result gives
+$E_3(D)$.
+
+Use the gluing criterion with $q=3$ and Lemma~\ref{cut}, missing all
+exceptional points and meeting each line piece in finitely many points.
+On each overlap all fibre pairs have vanishing second cohomology,
+and only countably many have $D_y\ne B_y$. Apply the criterion again
+on that overlap with $q=2$, choosing boundaries missing those countably
+many points. On the new overlaps the two spaces coincide, so the relative
+first group is zero. This proves $\HH^3(D,B)=0$.
+
+\section{Two slots of positive variance}\label{two}
+
+Now let $D$ be the closed part of $Z$ with only the first two slots
+allowed positive variance and put $B=D\cap Z_1$. Project to the ordered
+tuple $y$ of $m=d-3$ fixed slots. Centre it at zero as in
+\eqref{radius}. Its common neighbours lie on the sphere of radius $R$
+in a four-dimensional space. Let $P$ be their convex hull. In these
+coordinates each remaining second moment is $R^2$, so
+\[
+ D_y=\{(u,v)\in P^2:u\cdot v=\alpha\},\qquad
+ B_y=\{(u,v)\in D_y:\max(|u|,|v|)=R\}.
+\]
+All inner products in $P$ are at least $\alpha$ and every squared norm
+is strictly greater, by the diagonal terms of a finite convex combination.
+
+If $D_y\ne B_y$, take two distinct neighbours from each of the two
+supports of a point outside $B_y$. All four cross inner products are
+$\alpha$. The two pair differences are mutually perpendicular and
+perpendicular to both midpoints. The latter are independent, having
+inner product $\alpha$ and squared norms at least $R^2-1/4>\alpha$.
+The neighbours therefore span the full four-dimensional complement.
+Every fixed slot again has full neighbour rank, so only countably
+many $y$ have $D_y\ne B_y$.
+
+\paragraph{A contact pair in a three-sphere.}
+For $(u,v)\in D_y$ let $n=v/|v|$ and set
+\[
+             z=u-n\in\Sigma=\partial(P+\overline B(0,1)).
+\]
+Indeed $n\cdot(w-u)\ge0$ for all $w\in P$. Hence $u$ is the nearest
+point of $P$ to $z$, and we recover $n=u-z$ and $v=\alpha n/(u\cdot n)$.
+This gives an embedding into $\Sigma$, homeomorphic to $S^3$ by radial
+projection from an interior point. In particular $D_y$ has $E_3$.
+
+By duality on the oriented three-sphere \cite[Theorem~37.1]{miller},
+\[
+        \HH^3(D_y,B_y)\simeq H_0(\Sigma\setminus B_y,\Sigma\setminus D_y).
+\]
+To show the latter is zero, suppose some component of
+$\Sigma\setminus B_y$ lies entirely in $D_y$. This component is open,
+its closure lies in $D_y$ and its boundary lies in $B_y$. Hence
+\[
+                  \Phi=(R^2-|u|^2)(R^2-|v|^2)
+\]
+attains a positive maximum on the closure at an interior point $z$.
+
+\paragraph{Increasing the product of the variances.}
+Write $u_T=u-(u\cdot n)n\ne0$, since $|u||v|>\alpha$. For small $t>0$
+put $w=z-tu_T$ and take the nearest point $p$ of $P$ to $w$. The
+supporting half-space at $u$ and comparison with $u$ give
+\[
+ 1\le s=|w-p|\le\sqrt{1+t^2|u_T|^2},\qquad
+ z_t=p+(w-p)/s=z-tu_T+O(t^2).
+\]
+The point $z_t$ lies on $\Sigma$, since projection is constant on
+the outward normal ray from $p$. Thus it still belongs to the component.
+Projection onto $P$ is nonexpansive, so the recovered $u_t,n_t,v_t$
+differ from $u,n,v$ by $O(t)$. Pass to a common convergent subsequence
+of difference quotients, denoting their limits by dots.
+
+The two support inequalities
+$n\cdot(u_t-u)\ge0$ and $n_t\cdot(u_t-u)\le0$ give
+$n\cdot\dot u=0$ and $\dot n\cdot\dot u\le0$. Also
+$n\cdot\dot n=0$ and $\dot u-\dot n=-u_T$. Taking inner products
+with $\dot u,\dot n$ and using $|v|=\alpha/(u\cdot n)$, we get
+\[
+ -u\cdot\dot u\ge|\dot u|^2,\qquad
+ u\cdot\dot n\ge|\dot n|^2,\qquad
+ \dot{|v|}=-\frac{|v|^2}{\alpha}\,u\cdot\dot n.
+\]
+Both squared norms have nonpositive first variation, one strictly
+negative because $u_T\ne0$. The difference quotient of $\Phi$ thus
+has strictly positive limit along this sequence, a contradiction.
+
+So $\HH^3(D_y,B_y)=0$ for every $y$. The gluing criterion with
+boundaries missing the countably many exceptional $y$ gives
+$\HH^3(D,B)=0$.
+
+\paragraph{Conclusion of \eqref{key}.}
+Starting from $Z_0$, add the closed pieces of Section~\ref{one} one
+slot at a time, then the present pieces one pair of slots at a time.
+Each added piece $D$ meets the preceding union exactly in its $B$,
+so closed excision and the long exact sequence keep the third group
+zero. The first stage has $E_3$ by Section~\ref{one}. At the second
+stage only countably many compact fibres with $E_3$ need to be added.
+Thus $E_3(Z)$ and both assertions of \eqref{key} hold.
+
+\section{Removing the third dimension}\label{transfer}
+
+Assume $Z\ne\varnothing$. We build an equivariant map to $J$ on an
+invariant open neighbourhood of $Z$ in $(\R^{d+1})^k$. The key point
+is that ordinary cohomology on the \emph{labelled} space suffices.
+
+\paragraph{Small nerves.}
+The orbit space has $E_3$ since finitely many closed patches,
+each homeomorphic to a closed subset of $Z$, cover it by freeness.
+Take a finite open cover of the quotient by evenly covered sets with
+arbitrarily small sheets. Refine to multiplicity at most four and
+lift the refinement in sheets. This gives arbitrarily fine invariant
+covers of $Z$ with nerve $N$ of dimension at most three. Its action
+is free because no simplex contains two vertices of the same orbit.
+
+\paragraph{The obstruction.}
+The join $J$ is simply connected, since it is a union of cones over the
+path-connected join of the first two factors, with common base.
+Build an equivariant $f:N^{(2)}\to J$ on the two-skeleton, choosing
+one simplex per orbit at each step. Put $M=H_2(J;\Z)$ with the induced
+group action. This is a finite rank free abelian group, being a subgroup
+of the simplicial two-chains. On oriented three-simplices set
+\[
+   c(\tau)=f_*[\partial\tau]\in M,\qquad
+   (\Tr b)(\tau)=\sum_{\gamma\in\Gamma}
+                   \gamma b(\gamma^{-1}\tau).
+\]
+Choose one simplex per orbit of unoriented three-simplices.
+Set $b=c$ on both orientations of each chosen simplex and $b=0$ elsewhere.
+Since $c$ is equivariant and stabilisers are trivial, $\Tr b=c$.
+The dimension bound on $N$ makes $b$ a cocycle. We use ordinary
+constant coefficients $M$ for $b$, retaining the action on $M$
+inside the trace.
+
+\paragraph{Passing to a finer nerve.}
+We detail the passage from neighbourhoods to simplicial cochains.
+Shrink the indexed cover $(U_i)$ of $Z$ equivariantly to a closed cover
+$(C_i)$, for instance by a common small positive distance threshold
+from each relative complement. Thicken the nonempty $C_i$ in the
+ambient space by the same small radius $s>0$ to open $W_i$. Choose
+$s$ so that $W_i\cap Z\subset U_i$ and no empty intersection becomes
+nonempty. Normalised distances to the complements of $W_i$ give an
+equivariant map $q:\bigcup_i W_i\to |N|$.
+
+By \eqref{key} and finite direct sums, $\HH^3(Z;M)=0$.
+Hence the ordinary class $q^*[b]$ is zero on a smaller open
+neighbourhood $O$ of $Z$, using the natural identification of
+simplicial and singular cohomology on finite complexes.
+
+Take another invariant cover as above of sufficiently small mesh
+$\epsilon<s/3$, with nerve $N'$. For each member choose a point of
+it and some $C_i$ containing the point, making both choices by orbits.
+Since the new member lies in $W_i\cap Z$, this defines a simplicial
+refinement $r:N'\to N$. Send the vertices of $N'$ to the chosen points
+and extend affinely to get $h:|N'|\to O$. Indeed, on a simplex the
+chosen points and their convex hull lie within $\epsilon$ of a common
+point in the new cover intersection. Choose $\epsilon$ small enough
+that this lies in $O$. Moreover the convex hull lies within
+$2\epsilon$ of every chosen vertex image. Hence the support of $qh$
+includes that of $r$ pointwise. Straight interpolation in $|N|$
+gives $r\simeq qh$, so $r^*[b]=0$.
+
+\paragraph{Filling the simplices.}
+Write $r^*b=da$ on simplicial cochains. Equivariance of $r$ gives
+\[
+                       r^*c=d\Tr a .
+\]
+The left side is precisely the boundary class for $f r$ on each
+three-simplex, including zero for a degenerate image. Modify $f r$ on
+each oriented two-face by the class $-(\Tr a)$ evaluated on that face,
+keeping its boundary fixed. Explicitly, pinch a small interior disc
+to its centre by a deformation of the face map relative to its boundary.
+On the now constant disc insert the desired sphere map, using the given
+orientation and the isomorphism $\pi_2(J)\simeq H_2(J;\Z)$ of Hurewicz.
+Choose by orbits. The changes add with the incidence signs on each
+oriented boundary, reducing its class by $d\Tr a$. All boundary maps
+are now nullhomotopic, so they extend by orbits over the three-simplices.
+This construction involves no division by the group order.
+
+Finally apply the same equivariant shrinking and thickening to the
+new cover. The partition map to $N'$ followed by this extension gives
+the required neighbourhood map to $J$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Suppose there are counterexamples with minimum edge length tending
+to one. Their slot spaces are nonempty. Translate the compact image
+sets into the closed unit ball and pass to a Hausdorff limit $K$ of
+diameter at most one. Map each probability slot continuously to
+\[
+                \left(\int p\,d\mu,\int |p|^2\,d\mu\right).
+\]
+Taken together these maps are equivariant. All resulting tuples
+eventually lie in every open neighbourhood of $Z(K)$. Indeed, along
+any convergent subsequence of tuples the limiting slots are in $P_K$,
+by expressing each moment as a convex combination of at most $d+2$
+lifted points and passing to subsequences. Each cross-value of $L$
+tends to one by the edge condition. Compactness in a common bounded
+closed region gives the assertion and $Z(K)\ne\varnothing$.
+Composing with the neighbourhood map just constructed gives a
+contradiction. This argument gives no numerical value of $\delta(d)$.
+\end{proof}
+
+\paragraph{A cohomological consequence in dimension four.}
+For any cyclically invariant subcomplex $X\subset\T(G)$ of a finite
+graph as in Theorem~\ref{main}, take the class
+$u\in H^1(X/C_3;\F_3)$ of the cyclic covering, with $\beta$ the
+Bockstein for $0\to\Z/3\to\Z/9\to\Z/3\to0$. Then $u\smile\beta u=0$.
+Indeed the map to $J$ identifies this covering with a pullback
+from the two-dimensional quotient $J/C_3$, by equivariance on fibres.
+
+\newpage
+\section{Six colours, with and without triangles}\label{sparse}
+
+For a finite graph $G$ with an edge, let $\ell_4(G)$ be the maximum
+possible length of its shortest edge in a placement of diameter at
+most one in $\R^4$. Let $r_\infty(G)$ be the minimum \emph{squared}
+enclosing radius of a diameter-one placement with every edge of
+length one in any finite dimension. Both extrema are attained by
+compactness after translation, since the latter problem needs at
+most $|V(G)|$ dimensions and a regular simplex is feasible.
+The fractional chromatic number $\chi_f$ is the least total weight
+among nonnegative weights on independent sets giving every vertex
+coverage at least one.
+
+\begin{proposition}\label{high}
+There are finite graphs $G_j$ of uniformly bounded maximum degree and
+girth tending to infinity for which
+\[
+ \chi(G_j)=6,\qquad \chi_f(G_j)\to3,\qquad r_\infty(G_j)\to1/3,\qquad
+ \sqrt3/2\le\liminf_j\ell_4(G_j)\le\sup_j\ell_4(G_j)<1 .
+\]
+Each admits an equivariant map $\Hom(K_2,G_j)\to S^3$ for slot
+exchange and the antipodal action, and has no triangle.
+\end{proposition}
+
+\begin{proof}
+Use the order-three action above and a maximal $\eta$-separated set
+$F\subset S^3$ as $\eta\downarrow0$. This is a finite $\eta$-net.
+For $H=H_\eta(F)$ the neighbours of $x$ lie in the two closed balls
+of radius $2\eta$ about $gx,g^2x$. Disjoint open four-balls of radius
+$\eta/2$ about centres in either ball lie in a ball of radius
+$5\eta/2$. Hence the maximum degree is at most $\Delta=2\cdot5^4$.
+
+For all sufficiently small $\eta$, \cite[Proposition~8]{simp} gives
+\[
+      \chi(H)=6,\qquad 3\le\chi_f(H)\le3+O(\eta),\qquad
+      1/3\le r_\infty(H)\le1/3+O(\eta).
+\]
+For the lower bounds, nearest net points to a single orbit form a
+triangle. The upper radius bound uses an exact placement in a dimension
+that may grow. In four dimensions $x\mapsto x/2$ and
+Corollary~\ref{net} give
+\begin{equation}\label{window}
+               \sqrt3/2-\eta\le\ell_4(H)<1-\delta(4).
+\end{equation}
+Indeed every adjacent pair is within $2\eta$ of being an orbit pair.
+
+To transfer these estimates, partition the closed unit ball of $\R^4$
+into $m\ge6$ sets of diameter at most $\delta(4)/4$. Fix an integer
+$D\ge4\Delta$ with $D>2m\log(em)$. Use the construction of
+\cite[Theorem~1, proof of Proposition~3 and \S9]{lift} for $H$ and
+any prescribed girth greater than three. Each vertex is replaced by
+an independent fibre of the same size $n$, each edge by a $D$-regular
+bipartite graph between the two fibres. The resulting simple graph
+$G$ has maximum degree at most $D\Delta$. In each edge block, any
+two subsets on opposite sides each of size at least $n/m$ are joined
+by some edge. The construction allows $n$ to depend on $H$ and the
+required girth. Its averaging properties
+\cite[\S\S4--5]{lift} preserve $\chi_f$ and $r_\infty$ exactly.
+For the radius, squared norms after centring and squared distances
+on edges average to feasible Gram data on $H$, with the diameter
+bound retained. Conversely all base placements pull back.
+
+A five-colouring of $G$ would give one of $H$ by taking a most frequent
+colour in each fibre. Pullback gives six colours and the lower bound
+in \eqref{window} for $G$. Suppose $G$ admits a four-dimensional
+placement of diameter at most one with every edge of length at least
+$1-\delta(4)/2$. Translate one image to the origin. In each fibre
+choose any representative in a most populated part of the ball
+partition. Over every base edge an actual edge joins the selected
+parts, so the two representative images are at distance at least
+\[
+                1-\delta(4)/2-2\delta(4)/4=1-\delta(4).
+\]
+This contradicts \eqref{window}. Let the required girth tend to infinity.
+
+Finally the unit labels $x\in S^3$ of $H$ pull back to $G$.
+Across every edge their real inner product is at most $-1/2+2\eta<0$
+for $\eta<1/4$. For either graph the means of these labels in the two
+slots of a point of $\Hom(K_2,-)$ still have negative inner product.
+Normalising their difference gives the claimed equivariant map.
+\end{proof}
+
+\paragraph{Comparison with the box complex.}
+Pullagurla \cite[Theorem~12]{pull} gives $\ell_4\le\sqrt{2/3}$
+when the box complex $B_0$ has no equivariant map to $S^4$.
+Here $\sqrt3/2-\eta>\sqrt{2/3}$ for sufficiently small $\eta$.
+One can also check the distinction directly. In $B_0$ the two sides
+of a complete bipartite subgraph may be empty individually.
+Map the two copies of a vertex with unit label $x$ to $\pm(x,1)$
+and extend affinely on simplices. A zero would require both sides
+to have weight $1/2$ and their normalised means to coincide, contrary
+to the negative inner product. Radial projection thus gives the
+equivariant map to $S^4$ as well.
+
+Since $\Hom(K_3,G_j)$ is empty, the three-slot argument acts on the
+base graphs. Its geometric consequence survives through the choice
+of representatives. We draw no conclusion for arbitrary six-chromatic
+graphs.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{abfv}
+J.\,M. Aarts, G.\,A. Brouwer, R.\,J. Fokkink and J. Vermeer,
+\href{https://doi.org/10.1016/S0166-8641(01)00276-0}{Intersection
+properties for coverings of $G$-spaces},
+\emph{Topology Appl.} \textbf{125} (2002), 249--261.
+
+\bibitem{bk}
+E. Babson and D.\,N. Kozlov,
+\href{https://arxiv.org/abs/math/0310056v4}{Complexes of graph homomorphisms},
+arXiv:math/0310056v4 (2005).
+
+\bibitem{simp}
+S. Li, \emph{The dimension of families of diameter simplices},
+companion paper (\texttt{main.pdf}), 2026.
+
+\bibitem{lift}
+S. Li,
+\href{https://github.com/SatoriYoukai/high-girth-projections/blob/c09f67c09a26e534613f578fc8162e06ba49963d/main.pdf}{Exact
+projections from high-girth graphs}, preprint, revision \texttt{c09f67c0}, 2026.
+
+\bibitem{mf}
+F. Martinez-Figueroa,
+\href{https://arxiv.org/abs/2110.06453v1}{Generalized Borsuk graphs},
+arXiv:2110.06453v1 (2021).
+
+\bibitem{miller}
+H. Miller,
+\href{https://math.mit.edu/~hrm/papers/lectures-905-906.pdf}{Lectures on algebraic topology},
+MIT, 27 August 2021.
+
+\bibitem{pull}
+A.\,R. Pullagurla,
+\href{https://doi.org/10.5281/zenodo.24829824}{Five-part Borsuk partitions in
+$\R^4$ for squared circumradius at most $773/2500$, and further five-part
+criteria (computer-assisted)}, Zenodo 24829824 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
